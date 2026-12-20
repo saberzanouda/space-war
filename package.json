@@ -1,0 +1,36 @@
+{
+  "name": "top-down-space-survival",
+  "version": "1.0.0",
+  "description": "Top-Down Space Survival desktop game",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.game.topdownspacesurvival",
+    "productName": "Top-Down Space Survival",
+    "asar": true,
+    "files": [
+      "index.html",
+      "style.css",
+      "js/**/*",
+      "electron-main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  }
+}

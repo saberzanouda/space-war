@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Top-Down Space Survival — Phase 2 + Ally</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="hud">
+    <div class="dashboard">
+      <section class="hudCard hudOverview">
+        <div class="cardHeading">
+          <span class="cardLabel">الحالة</span>
+          <span class="meta" id="meta">00:00</span>
+        </div>
+        <div class="score" id="score">النقاط: 0</div>
+        <div class="meta" id="mode">وضع: النجاة</div>
+      </section>
+
+      <section class="hudCard">
+        <div class="cardHeading">
+          <span class="cardLabel">المركبة</span>
+          <span class="meta" id="hearts">❤️❤️❤️❤️❤️❤️❤️</span>
+        </div>
+        <div class="staminaWrap" aria-label="Stamina">
+          <div class="staminaFill" id="staminaFill"></div>
+        </div>
+        <div class="cardLine">
+          <span class="meta">الطاقة</span>
+          <span class="meta" id="status">-</span>
+        </div>
+      </section>
+
+      <section class="hudCard">
+        <div class="cardHeading">
+          <span class="cardLabel">النجاة</span>
+          <span class="meta" id="survStars">⭐ 0</span>
+        </div>
+        <div class="cardLine">
+          <span class="meta">ترقية الصحة</span>
+          <span class="meta" id="survUpgrade">0/25</span>
+        </div>
+        <div class="cardLine">
+          <span class="meta">المساعد</span>
+          <span class="meta" id="allyStatus">-</span>
+        </div>
+      </section>
+
+      <section class="hudCard bossCard">
+        <div class="cardHeading">
+          <span class="cardLabel">الزعيم</span>
+          <span class="meta" id="bossPhase">Phase: -</span>
+        </div>
+        <div class="bossWrap" id="bossWrap" aria-label="Boss HP">
+          <div class="bossFill" id="bossFill"></div>
+        </div>
+        <div class="cardLine">
+          <span class="meta" id="bossAttack">الهجوم: -</span>
+          <span class="meta" id="bossAttackTimer">00:10</span>
+        </div>
+        <div class="cardLine">
+          <span class="meta">نجوم الزعيم</span>
+          <span class="meta" id="bossStars">0/10</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">
+    لمس/ماوس لتوجيه المركبة — نقر مزدوج للاندفاع — كيبورد: WASD/الأسهم + Space/Shift للاندفاع
+  </div>
+
+  <div class="abilityBtn" id="abilityBtn" tabindex="-1">
+    <span class="icon" id="abilityIcon">⚡</span>
+    <span class="label" id="abilityLabel">قدرة</span>
+    <div class="cdArc">
+      <svg viewBox="0 0 78 78">
+        <circle cx="39" cy="39" r="36" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/>
+        <circle id="cdCircle" cx="39" cy="39" r="36" fill="none" stroke="#a6fffb" stroke-width="3"
+          stroke-linecap="round" stroke-dasharray="226.19" stroke-dashoffset="0"
+          transform="rotate(-90 39 39)" style="transition: stroke-dashoffset 0.12s linear; opacity:.85;"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="pauseOverlay" id="pauseOverlay" aria-hidden="true">
+  <div class="pauseCard">
+    <div class="pauseIcon">Ⅱ</div>
+    <p class="title">اللعبة متوقفة</p>
+    <p class="sub">اضغط Esc للمتابعة</p>
+    <button class="pauseButton" id="resumeButton" type="button">متابعة</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="card">
+    <p class="title" id="overlayTitle">Game Over</p>
+    <p class="sub" id="finalText">انتهت اللعبة.</p>
+    <div class="btn">اضغط/المس لإعادة اللعب</div>
+  </div>
+</div>
+
+<script src="js/constants.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/state.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/projectiles.js"></script>
+<script src="js/enemy.js"></script>
+<script src="js/player.js"></script>
+<script src="js/boss.js"></script>
+<script src="js/bossPhase2.js"></script>
+<script src="js/ally.js"></script>
+<script src="js/collisions.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
